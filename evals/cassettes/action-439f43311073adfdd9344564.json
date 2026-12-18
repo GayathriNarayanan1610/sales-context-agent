@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "439f43311073adfdd9344564",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Send a revised pricing proposal for 50 seats matching the approved budget of 67000 and confirm API access and regional forecasting details with Clara Weber.\",\"rationale\":\"The deal health is positive due to buying signals and approved budget, but pricing needs alignment since the email budget differs from the CRM amount by 30%.\",\"draft_subject\":\"Pricing and Feature Confirmation for Corvid Fintech\",\"draft_body\":\"Hi Clara, I hope you are having a great week. Following up on your request for 50 seats, I wanted to ensure our proposal aligns with your requirements for regional pipeline forecasting and API access for your data team. Based on our latest figures, we have prepared a revised pricing structure totaling 67,000 to fit your approved budget for a target start date of January 3, 2027. Could we schedule a brief call this week to review the details and finalize approval?\"}"
+}

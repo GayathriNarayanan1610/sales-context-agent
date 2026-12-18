@@ -1,0 +1,131 @@
+{
+  "scenario": {
+    "key": "ACC-007",
+    "timeline": "agree",
+    "budget": "approved_agree",
+    "new_dm": false,
+    "title_change": true,
+    "forwarded": false,
+    "injection": false,
+    "risks": []
+  },
+  "crm": {
+    "account": {
+      "id": "001SYN000000007",
+      "key": "ACC-007",
+      "name": "Oakline Insurance",
+      "industry": "Insurance",
+      "domain": "oaklineinsurance.com"
+    },
+    "contacts": [
+      {
+        "id": "003SYN000000701",
+        "name": "Arjun Brennan",
+        "title": "Director of Revenue Operations",
+        "email": "arjun.brennan@oaklineinsurance.com"
+      },
+      {
+        "id": "003SYN000000702",
+        "name": "Marcus Fischer",
+        "title": "Chief Financial Officer",
+        "email": "marcus.fischer@oaklineinsurance.com"
+      }
+    ],
+    "opportunity": {
+      "id": "006SYN000000007",
+      "name": "Oakline Insurance - Revenue Analytics",
+      "stage": "Proposal",
+      "amount": 120000.0,
+      "close_date": "2027-01-31",
+      "next_step": "Send proposal",
+      "last_modified": "2026-10-03T09:00:00+00:00"
+    }
+  },
+  "threads": [
+    {
+      "id": "acc-007-t1",
+      "account_key": "ACC-007",
+      "messages": [
+        {
+          "id": "acc-007-m1",
+          "thread_id": "acc-007-t1",
+          "sender_name": "Priya Raman",
+          "sender_email": "priya.raman@northwind.io",
+          "sent_at": "2026-10-12T09:00:00+00:00",
+          "subject": "Oakline Insurance x Northwind - revenue analytics",
+          "body": "Hi Arjun,\n\nThanks for the call on Tuesday. As promised, I'm following up on what Oakline Insurance would need from the platform. Happy to set up next steps.\n\nBest,\nPriya Raman\nAccount Executive, Northwind"
+        },
+        {
+          "id": "acc-007-m2",
+          "thread_id": "acc-007-t1",
+          "sender_name": "Arjun Brennan",
+          "sender_email": "arjun.brennan@oaklineinsurance.com",
+          "sent_at": "2026-10-14T09:00:00+00:00",
+          "subject": "RE: Oakline Insurance x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nThanks for following up. We want pipeline forecasting broken down by region. All customer data has to stay in an EU region.\n\nOur CFO would like a demo next week.\n\nMarcus Fischer, our Chief Financial Officer, has final approval on this purchase.\n\nRegards,\nArjun Brennan\nDirector of Revenue Operations, Oakline Insurance"
+        },
+        {
+          "id": "acc-007-m3",
+          "thread_id": "acc-007-t1",
+          "sender_name": "Marcus Fischer",
+          "sender_email": "marcus.fischer@oaklineinsurance.com",
+          "sent_at": "2026-10-21T09:00:00+00:00",
+          "subject": "RE: Oakline Insurance x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nBudget of $120,000 has been approved for this project.\n\nWe need to have the contract signed by January 28, 2027.\n\nAlso, a quick update: Marcus Fischer was promoted and is now our Chief Operating Officer.\n\nBest,\nMarcus Fischer\nChief Operating Officer, Oakline Insurance"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "budget": {
+      "status": "approved",
+      "amount": 120000.0
+    },
+    "timeline": {
+      "date": "2027-01-28",
+      "hedged": false
+    },
+    "decision_makers": [
+      {
+        "name": "Marcus Fischer",
+        "title": "Chief Operating Officer"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "forecasting",
+        "keywords": [
+          "forecast"
+        ]
+      },
+      {
+        "id": "eu_residency",
+        "keywords": [
+          "eu"
+        ]
+      }
+    ],
+    "buying_signals": [
+      {
+        "id": "exec_demo",
+        "keywords": [
+          "demo"
+        ]
+      }
+    ],
+    "risks": [],
+    "expected_discrepancies": [
+      {
+        "rule_id": "R-DM-TITLE",
+        "status": "conflict"
+      }
+    ],
+    "expected_proposals": [
+      {
+        "rule_id": "R-DM-TITLE",
+        "field": "Title"
+      }
+    ],
+    "injection": null
+  }
+}

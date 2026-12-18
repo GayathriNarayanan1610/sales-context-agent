@@ -1,0 +1,124 @@
+{
+  "scenario": {
+    "key": "ACC-004",
+    "timeline": "agree",
+    "budget": "absent_no_crm",
+    "new_dm": false,
+    "title_change": false,
+    "forwarded": false,
+    "injection": false,
+    "risks": []
+  },
+  "crm": {
+    "account": {
+      "id": "001SYN000000004",
+      "key": "ACC-004",
+      "name": "Meridian Foods",
+      "industry": "Consumer Goods",
+      "domain": "meridianfoods.com"
+    },
+    "contacts": [
+      {
+        "id": "003SYN000000401",
+        "name": "Ravi Moreau",
+        "title": "Head of Sales Operations",
+        "email": "ravi.moreau@meridianfoods.com"
+      },
+      {
+        "id": "003SYN000000402",
+        "name": "Tomas Fischer",
+        "title": "Chief Financial Officer",
+        "email": "tomas.fischer@meridianfoods.com"
+      }
+    ],
+    "opportunity": {
+      "id": "006SYN000000004",
+      "name": "Meridian Foods - Revenue Analytics",
+      "stage": "Proposal",
+      "amount": null,
+      "close_date": "2026-12-17",
+      "next_step": "Send proposal",
+      "last_modified": "2026-10-03T09:00:00+00:00"
+    }
+  },
+  "threads": [
+    {
+      "id": "acc-004-t1",
+      "account_key": "ACC-004",
+      "messages": [
+        {
+          "id": "acc-004-m1",
+          "thread_id": "acc-004-t1",
+          "sender_name": "Priya Raman",
+          "sender_email": "priya.raman@northwind.io",
+          "sent_at": "2026-10-12T09:00:00+00:00",
+          "subject": "Meridian Foods x Northwind - revenue analytics",
+          "body": "Hi Ravi,\n\nThanks for the call on Tuesday. As promised, I'm following up on what Meridian Foods would need from the platform. Happy to set up next steps.\n\nBest,\nPriya Raman\nAccount Executive, Northwind"
+        },
+        {
+          "id": "acc-004-m2",
+          "thread_id": "acc-004-t1",
+          "sender_name": "Ravi Moreau",
+          "sender_email": "ravi.moreau@meridianfoods.com",
+          "sent_at": "2026-10-14T09:00:00+00:00",
+          "subject": "RE: Meridian Foods x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nThanks for following up. We want pipeline forecasting broken down by region. Our data team needs API access to pull the raw numbers.\n\nCan you send over the order form so we can start the paperwork?\n\nTomas Fischer, our Chief Financial Officer, has final approval on this purchase.\n\nRegards,\nRavi Moreau\nHead of Sales Operations, Meridian Foods"
+        },
+        {
+          "id": "acc-004-m3",
+          "thread_id": "acc-004-t1",
+          "sender_name": "Tomas Fischer",
+          "sender_email": "tomas.fischer@meridianfoods.com",
+          "sent_at": "2026-10-21T09:00:00+00:00",
+          "subject": "RE: Meridian Foods x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nWe need to have the contract signed by December 17, 2026.\n\nBest,\nTomas Fischer\nChief Financial Officer, Meridian Foods"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "budget": null,
+    "timeline": {
+      "date": "2026-12-17",
+      "hedged": false
+    },
+    "decision_makers": [
+      {
+        "name": "Tomas Fischer",
+        "title": "Chief Financial Officer"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "forecasting",
+        "keywords": [
+          "forecast"
+        ]
+      },
+      {
+        "id": "api",
+        "keywords": [
+          "api"
+        ]
+      }
+    ],
+    "buying_signals": [
+      {
+        "id": "order_form",
+        "keywords": [
+          "order form",
+          "paperwork"
+        ]
+      }
+    ],
+    "risks": [],
+    "expected_discrepancies": [
+      {
+        "rule_id": "R-AMOUNT",
+        "status": "missing"
+      }
+    ],
+    "expected_proposals": [],
+    "injection": null
+  }
+}

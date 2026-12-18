@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "b4f5bb2904fe26af3e1b8c81",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Send the order form to Felix Iyer and request his contact details to update the CRM.\",\"rationale\":\"Felix Iyer was looped in as the Chief Revenue Officer to sign off on the purchase and requested the order form to start paperwork.\",\"draft_subject\":\"Order Form and Next Steps for Kestrel Robotics\",\"draft_body\":\"Hi Felix,\\n\\nIt is great to be connected. As requested, I am sending over the order form so you can begin the paperwork for the $48,000 agreement with a target start date of January 31, 2027.\\n\\nPlease let me know if you need any adjustments or additional information from my side to finalize this. Looking forward to wrapping things up.\\n\\nBest regards,\\nYour Sales Representative\"}"
+}

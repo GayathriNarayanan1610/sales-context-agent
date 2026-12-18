@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "73074416be694ac378f20a10",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Schedule a meeting with Pieter Novak to discuss final approval timelines aligned with the end of the Q1 spending freeze.\",\"rationale\":\"The team loves the trial and budget is approved, but the current Q1 spending freeze requires alignment on the final purchase timeline with the VP of Sales.\",\"draft_subject\":\"Next steps for Northgate Pharma's trial and purchase\",\"draft_body\":\"Hi Pieter, I am glad to hear the team loved the trial and wants to keep using the platform. With the approved budget of $72,000 in place and the upcoming Q1 spending freeze, I wanted to check in on our timeline for final approval. Could we schedule a brief call this week to align on next steps?\"}"
+}

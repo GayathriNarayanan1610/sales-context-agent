@@ -1,0 +1,116 @@
+# Local stack: Postgres (pgvector) + Pub/Sub emulator + the two A2A agents + the API (supervisor)
+# + the MCP server + the event worker + the review UI.
+#   make up        -> Postgres only (for tests and the CLI)
+#   make pubsub    -> Pub/Sub emulator only (for `sca worker` / `sca trigger` on your machine)
+#   make stack     -> everything below
+x-app: &app
+  build: .
+  env_file: .env
+  environment: &app-env
+    SCA_DATABASE_URL: postgresql://sca:sca_local_only@postgres:5432/sca
+    SCA_A2A_TOKEN: ${SCA_A2A_TOKEN:-local-dev-token}
+    SCA_EVENT_BUS: pubsub
+    PUBSUB_EMULATOR_HOST: pubsub:8085
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: sca
+      POSTGRES_PASSWORD: sca_local_only
+      POSTGRES_DB: sca
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sca"]
+      interval: 5s
+      retries: 10
+
+  pubsub:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
+    command: gcloud beta emulators pubsub start --project=sca-local --host-port=0.0.0.0:8085
+    ports: ["8085:8085"]
+
+  email-agent:
+    <<: *app
+    profiles: [stack]
+    command: uvicorn --factory sca.services.agents:email_app --host 0.0.0.0 --port 8080
+    environment:
+      <<: *app-env
+      SCA_EMAIL_AGENT_URL: http://email-agent:8080
+    ports: ["8101:8080"]
+
+  risk-agent:
+    <<: *app
+    profiles: [stack]
+    command: uvicorn --factory sca.services.agents:risk_app --host 0.0.0.0 --port 8080
+    environment:
+      <<: *app-env
+      SCA_RISK_AGENT_URL: http://risk-agent:8080
+    ports: ["8102:8080"]
+
+  api:
+    <<: *app
+    profiles: [stack]
+    command: uvicorn --factory sca.api.app:app --host 0.0.0.0 --port 8080
+    environment:
+      <<: *app-env
+      SCA_EMAIL_AGENT_URL: http://email-agent:8080
+      SCA_RISK_AGENT_URL: http://risk-agent:8080
+    ports: ["8000:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      email-agent: { condition: service_started }
+      risk-agent: { condition: service_started }
+
+  mcp:
+    <<: *app
+    profiles: [stack]
+    command: python -m sca.mcp_server.server --http
+    environment:
+      <<: *app-env
+      SCA_API_URL: http://api:8080
+    ports: ["8200:8200"]
+    depends_on: [api]
+
+  worker:
+    <<: *app
+    profiles: [stack]
+    command: sca worker
+    depends_on:
+      postgres: { condition: service_healthy }
+      pubsub: { condition: service_started }
+      email-agent: { condition: service_started }
+      risk-agent: { condition: service_started }
+    environment:
+      <<: *app-env
+      SCA_EMAIL_AGENT_URL: http://email-agent:8080
+      SCA_RISK_AGENT_URL: http://risk-agent:8080
+
+  # Polls Gmail and/or Salesforce for changes. Off by default. --gmail needs
+  # .secrets/gmail-token.json (`uv run sca gmail-auth`); --salesforce needs the SCA_SF_* settings.
+  # Start with `make watch-stack` (set SCA_WATCH_ARGS in .env to choose sources).
+  watcher:
+    <<: *app
+    profiles: [watch]
+    command: sh -c "sca watch $${SCA_WATCH_ARGS:---salesforce} --interval 120"
+    volumes:
+      - ./.secrets:/app/.secrets
+    depends_on: [pubsub, postgres]
+
+  web:
+    profiles: [stack]
+    build:
+      context: ./web
+      args:
+        VITE_API_URL: http://localhost:8000
+        VITE_GOOGLE_CLIENT_ID: ${SCA_GOOGLE_CLIENT_ID:-}
+    ports: ["5173:80"]
+    depends_on: [api]
+
+volumes:
+  pgdata:

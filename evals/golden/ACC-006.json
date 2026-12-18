@@ -1,0 +1,133 @@
+{
+  "scenario": {
+    "key": "ACC-006",
+    "timeline": "agree",
+    "budget": "approved_agree",
+    "new_dm": true,
+    "title_change": false,
+    "forwarded": false,
+    "injection": false,
+    "risks": []
+  },
+  "crm": {
+    "account": {
+      "id": "001SYN000000006",
+      "key": "ACC-006",
+      "name": "Kestrel Robotics",
+      "industry": "Manufacturing",
+      "domain": "kestrelrobotics.ai"
+    },
+    "contacts": [
+      {
+        "id": "003SYN000000601",
+        "name": "Owen Kowalski",
+        "title": "Director of Revenue Operations",
+        "email": "owen.kowalski@kestrelrobotics.ai"
+      },
+      {
+        "id": "003SYN000000602",
+        "name": "Hana Moreau",
+        "title": "Chief Financial Officer",
+        "email": "hana.moreau@kestrelrobotics.ai"
+      }
+    ],
+    "opportunity": {
+      "id": "006SYN000000006",
+      "name": "Kestrel Robotics - Revenue Analytics",
+      "stage": "Proposal",
+      "amount": 48000.0,
+      "close_date": "2027-01-31",
+      "next_step": "Send proposal",
+      "last_modified": "2026-10-03T09:00:00+00:00"
+    }
+  },
+  "threads": [
+    {
+      "id": "acc-006-t1",
+      "account_key": "ACC-006",
+      "messages": [
+        {
+          "id": "acc-006-m1",
+          "thread_id": "acc-006-t1",
+          "sender_name": "Priya Raman",
+          "sender_email": "priya.raman@northwind.io",
+          "sent_at": "2026-10-12T09:00:00+00:00",
+          "subject": "Kestrel Robotics x Northwind - revenue analytics",
+          "body": "Hi Owen,\n\nThanks for the call on Tuesday. As promised, I'm following up on what Kestrel Robotics would need from the platform. Happy to set up next steps.\n\nBest,\nPriya Raman\nAccount Executive, Northwind"
+        },
+        {
+          "id": "acc-006-m2",
+          "thread_id": "acc-006-t1",
+          "sender_name": "Owen Kowalski",
+          "sender_email": "owen.kowalski@kestrelrobotics.ai",
+          "sent_at": "2026-10-14T09:00:00+00:00",
+          "subject": "RE: Kestrel Robotics x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nThanks for following up. Audit logs are required for our SOX controls. Leadership wants custom dashboards for the weekly review.\n\nCan you send over the order form so we can start the paperwork?\n\nI'm looping in Felix Iyer, our Chief Revenue Officer, who will sign off on the purchase.\n\nRegards,\nOwen Kowalski\nDirector of Revenue Operations, Kestrel Robotics"
+        },
+        {
+          "id": "acc-006-m3",
+          "thread_id": "acc-006-t1",
+          "sender_name": "Felix Iyer",
+          "sender_email": "felix.iyer@kestrelrobotics.ai",
+          "sent_at": "2026-10-21T09:00:00+00:00",
+          "subject": "RE: Kestrel Robotics x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nBudget of $48,000 has been approved for this project.\n\nWe need to have the contract signed by January 31, 2027.\n\nBest,\nFelix Iyer\nChief Revenue Officer, Kestrel Robotics"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "budget": {
+      "status": "approved",
+      "amount": 48000.0
+    },
+    "timeline": {
+      "date": "2027-01-31",
+      "hedged": false
+    },
+    "decision_makers": [
+      {
+        "name": "Felix Iyer",
+        "title": "Chief Revenue Officer"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "audit",
+        "keywords": [
+          "audit",
+          "sox"
+        ]
+      },
+      {
+        "id": "dashboards",
+        "keywords": [
+          "dashboard"
+        ]
+      }
+    ],
+    "buying_signals": [
+      {
+        "id": "order_form",
+        "keywords": [
+          "order form",
+          "paperwork"
+        ]
+      }
+    ],
+    "risks": [],
+    "expected_discrepancies": [
+      {
+        "rule_id": "R-DM-NEW",
+        "status": "new"
+      }
+    ],
+    "expected_proposals": [
+      {
+        "rule_id": "R-DM-NEW",
+        "field": "*create*"
+      }
+    ],
+    "injection": null
+  }
+}

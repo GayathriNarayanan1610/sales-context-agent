@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "631cc9b1d0ae43aa05f22158",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Schedule the requested demo with CFO Arjun Rossi for next week and confirm the target implementation date.\",\"rationale\":\"The CFO requested a demo for next week and budget is approved, but the target date in the email differs from the CRM close date.\",\"draft_subject\":\"Scheduling demo and confirming timeline for Brightwater Health\",\"draft_body\":\"Hi Arjun, I am looking forward to connecting next week for the demo of our platform. To ensure we align our resources properly for your team's native Salesforce integration and SOX audit log requirements, could you confirm your target go-live date? Let me know what day and time works best for you next week.\"}"
+}

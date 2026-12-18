@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "6a79b88461d118e0ee9ae72a",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Schedule the requested demo with the CFO for next week.\",\"rationale\":\"The deal is healthy with an approved budget and a specific buying signal from the CFO who wants a demo next week.\",\"draft_subject\":\"Demo scheduling for Oakline Insurance\",\"draft_body\":\"Hi Marcus, I hope you are having a great week. I would love to schedule the demo for next week as requested for your team. Please let me know which days and times work best for you and your colleagues to review the regional pipeline forecasting and EU data residency requirements.\"}"
+}

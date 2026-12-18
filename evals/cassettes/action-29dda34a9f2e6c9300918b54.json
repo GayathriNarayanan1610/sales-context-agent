@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "29dda34a9f2e6c9300918b54",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Schedule the demo with CFO Felix Haddad and address the native Salesforce integration and custom dashboards\",\"rationale\":\"Felix Haddad has final approval and requested a demo, providing an opportunity to address the competition with Clari and move the pending budget forward.\",\"draft_subject\":\"Product Demo and Salesforce Integration Discussion\",\"draft_body\":\"Hi Felix, I am looking forward to our upcoming demo next week. I want to make sure we tailor the session specifically to your needs, particularly regarding our native Salesforce integration to eliminate double-entry and the custom dashboards your leadership team needs for weekly reviews. Please let me know your preferred day and time for next week. Best regards,\"}"
+}

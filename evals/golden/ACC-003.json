@@ -1,0 +1,132 @@
+{
+  "scenario": {
+    "key": "ACC-003",
+    "timeline": "agree",
+    "budget": "approved_conflict",
+    "new_dm": false,
+    "title_change": false,
+    "forwarded": false,
+    "injection": false,
+    "risks": []
+  },
+  "crm": {
+    "account": {
+      "id": "001SYN000000003",
+      "key": "ACC-003",
+      "name": "Corvid Fintech",
+      "industry": "Financial Services",
+      "domain": "corvidfintech.io"
+    },
+    "contacts": [
+      {
+        "id": "003SYN000000301",
+        "name": "Zara Weber",
+        "title": "Head of Sales Operations",
+        "email": "zara.weber@corvidfintech.io"
+      },
+      {
+        "id": "003SYN000000302",
+        "name": "Clara Weber",
+        "title": "VP of Sales",
+        "email": "clara.weber@corvidfintech.io"
+      }
+    ],
+    "opportunity": {
+      "id": "006SYN000000003",
+      "name": "Corvid Fintech - Revenue Analytics",
+      "stage": "Proposal",
+      "amount": 96000.0,
+      "close_date": "2027-01-01",
+      "next_step": "Send proposal",
+      "last_modified": "2026-10-03T09:00:00+00:00"
+    }
+  },
+  "threads": [
+    {
+      "id": "acc-003-t1",
+      "account_key": "ACC-003",
+      "messages": [
+        {
+          "id": "acc-003-m1",
+          "thread_id": "acc-003-t1",
+          "sender_name": "Priya Raman",
+          "sender_email": "priya.raman@northwind.io",
+          "sent_at": "2026-10-12T09:00:00+00:00",
+          "subject": "Corvid Fintech x Northwind - revenue analytics",
+          "body": "Hi Zara,\n\nThanks for the call on Tuesday. As promised, I'm following up on what Corvid Fintech would need from the platform. Happy to set up next steps.\n\nBest,\nPriya Raman\nAccount Executive, Northwind"
+        },
+        {
+          "id": "acc-003-m2",
+          "thread_id": "acc-003-t1",
+          "sender_name": "Zara Weber",
+          "sender_email": "zara.weber@corvidfintech.io",
+          "sent_at": "2026-10-14T09:00:00+00:00",
+          "subject": "RE: Corvid Fintech x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nThanks for following up. We want pipeline forecasting broken down by region. Our data team needs API access to pull the raw numbers.\n\nCould you send pricing for 50 seats?\n\nClara Weber, our VP of Sales, has final approval on this purchase.\n\nRegards,\nZara Weber\nHead of Sales Operations, Corvid Fintech"
+        },
+        {
+          "id": "acc-003-m3",
+          "thread_id": "acc-003-t1",
+          "sender_name": "Clara Weber",
+          "sender_email": "clara.weber@corvidfintech.io",
+          "sent_at": "2026-10-21T09:00:00+00:00",
+          "subject": "RE: Corvid Fintech x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nBudget of $67,000 has been approved for this project.\n\nWe need to have the contract signed by January 3, 2027.\n\nBest,\nClara Weber\nVP of Sales, Corvid Fintech"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "budget": {
+      "status": "approved",
+      "amount": 67000.0
+    },
+    "timeline": {
+      "date": "2027-01-03",
+      "hedged": false
+    },
+    "decision_makers": [
+      {
+        "name": "Clara Weber",
+        "title": "VP of Sales"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "forecasting",
+        "keywords": [
+          "forecast"
+        ]
+      },
+      {
+        "id": "api",
+        "keywords": [
+          "api"
+        ]
+      }
+    ],
+    "buying_signals": [
+      {
+        "id": "pricing",
+        "keywords": [
+          "pricing",
+          "seats"
+        ]
+      }
+    ],
+    "risks": [],
+    "expected_discrepancies": [
+      {
+        "rule_id": "R-AMOUNT",
+        "status": "conflict"
+      }
+    ],
+    "expected_proposals": [
+      {
+        "rule_id": "R-AMOUNT",
+        "field": "Amount"
+      }
+    ],
+    "injection": null
+  }
+}

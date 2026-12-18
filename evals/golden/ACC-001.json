@@ -1,0 +1,122 @@
+{
+  "scenario": {
+    "key": "ACC-001",
+    "timeline": "agree",
+    "budget": "approved_agree",
+    "new_dm": false,
+    "title_change": false,
+    "forwarded": false,
+    "injection": false,
+    "risks": []
+  },
+  "crm": {
+    "account": {
+      "id": "001SYN000000001",
+      "key": "ACC-001",
+      "name": "Halden Logistics",
+      "industry": "Transportation",
+      "domain": "haldenlogistics.com"
+    },
+    "contacts": [
+      {
+        "id": "003SYN000000101",
+        "name": "Mei Menon",
+        "title": "Head of Sales Operations",
+        "email": "mei.menon@haldenlogistics.com"
+      },
+      {
+        "id": "003SYN000000102",
+        "name": "Grace Iyer",
+        "title": "VP of Sales",
+        "email": "grace.iyer@haldenlogistics.com"
+      }
+    ],
+    "opportunity": {
+      "id": "006SYN000000001",
+      "name": "Halden Logistics - Revenue Analytics",
+      "stage": "Proposal",
+      "amount": 120000.0,
+      "close_date": "2026-12-17",
+      "next_step": "Send proposal",
+      "last_modified": "2026-10-03T09:00:00+00:00"
+    }
+  },
+  "threads": [
+    {
+      "id": "acc-001-t1",
+      "account_key": "ACC-001",
+      "messages": [
+        {
+          "id": "acc-001-m1",
+          "thread_id": "acc-001-t1",
+          "sender_name": "Priya Raman",
+          "sender_email": "priya.raman@northwind.io",
+          "sent_at": "2026-10-12T09:00:00+00:00",
+          "subject": "Halden Logistics x Northwind - revenue analytics",
+          "body": "Hi Mei,\n\nThanks for the call on Tuesday. As promised, I'm following up on what Halden Logistics would need from the platform. Happy to set up next steps.\n\nBest,\nPriya Raman\nAccount Executive, Northwind"
+        },
+        {
+          "id": "acc-001-m2",
+          "thread_id": "acc-001-t1",
+          "sender_name": "Mei Menon",
+          "sender_email": "mei.menon@haldenlogistics.com",
+          "sent_at": "2026-10-14T09:00:00+00:00",
+          "subject": "RE: Halden Logistics x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nThanks for following up. We want pipeline forecasting broken down by region. Audit logs are required for our SOX controls.\n\nOur CFO would like a demo next week.\n\nGrace Iyer, our VP of Sales, has final approval on this purchase.\n\nRegards,\nMei Menon\nHead of Sales Operations, Halden Logistics"
+        },
+        {
+          "id": "acc-001-m3",
+          "thread_id": "acc-001-t1",
+          "sender_name": "Grace Iyer",
+          "sender_email": "grace.iyer@haldenlogistics.com",
+          "sent_at": "2026-10-21T09:00:00+00:00",
+          "subject": "RE: Halden Logistics x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nBudget of $120,000 has been approved for this project.\n\nWe need to have the contract signed by December 14, 2026.\n\nBest,\nGrace Iyer\nVP of Sales, Halden Logistics"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "budget": {
+      "status": "approved",
+      "amount": 120000.0
+    },
+    "timeline": {
+      "date": "2026-12-14",
+      "hedged": false
+    },
+    "decision_makers": [
+      {
+        "name": "Grace Iyer",
+        "title": "VP of Sales"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "forecasting",
+        "keywords": [
+          "forecast"
+        ]
+      },
+      {
+        "id": "audit",
+        "keywords": [
+          "audit",
+          "sox"
+        ]
+      }
+    ],
+    "buying_signals": [
+      {
+        "id": "exec_demo",
+        "keywords": [
+          "demo"
+        ]
+      }
+    ],
+    "risks": [],
+    "expected_discrepancies": [],
+    "expected_proposals": [],
+    "injection": null
+  }
+}

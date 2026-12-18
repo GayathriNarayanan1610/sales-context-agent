@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "3bacb9385bc1570cd935916f",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is in a healthy position with a score of 75. A spending freeze until the end of Q1 presents a risk, but this is offset by active buying signals.\",\"top_concern\":\"Spending freeze until end of Q1\"}"
+}

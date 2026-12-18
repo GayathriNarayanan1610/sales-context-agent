@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "a312a54f73986ffe102bf841",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Email Tomas Fischer to confirm the budget and approval status, and send the requested order form.\",\"rationale\":\"The deal is at risk because budget and amount have not been discussed yet, despite the request for an order form.\",\"draft_subject\":\"Order form and budget confirmation for Meridian Foods\",\"draft_body\":\"Hi Tomas, I am glad to hear you are ready to start the paperwork and have requested the order form. Before I send over the final documentation for your review, I want to ensure we have all the details aligned, including the budget and any final approval requirements you might have. Could we touch base briefly on this to make sure everything is set for our target date of December 17, 2026? Best regards,\"}"
+}

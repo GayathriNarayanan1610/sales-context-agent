@@ -1,0 +1,132 @@
+{
+  "scenario": {
+    "key": "ACC-008",
+    "timeline": "agree",
+    "budget": "pending_agree",
+    "new_dm": false,
+    "title_change": false,
+    "forwarded": false,
+    "injection": false,
+    "risks": [
+      "competitor"
+    ]
+  },
+  "crm": {
+    "account": {
+      "id": "001SYN000000008",
+      "key": "ACC-008",
+      "name": "Tidewell Retail",
+      "industry": "Retail",
+      "domain": "tidewellretail.com"
+    },
+    "contacts": [
+      {
+        "id": "003SYN000000801",
+        "name": "Ines Tanaka",
+        "title": "Director of Revenue Operations",
+        "email": "ines.tanaka@tidewellretail.com"
+      },
+      {
+        "id": "003SYN000000802",
+        "name": "Felix Haddad",
+        "title": "Chief Financial Officer",
+        "email": "felix.haddad@tidewellretail.com"
+      }
+    ],
+    "opportunity": {
+      "id": "006SYN000000008",
+      "name": "Tidewell Retail - Revenue Analytics",
+      "stage": "Proposal",
+      "amount": 150000.0,
+      "close_date": "2027-01-31",
+      "next_step": "Send proposal",
+      "last_modified": "2026-10-03T09:00:00+00:00"
+    }
+  },
+  "threads": [
+    {
+      "id": "acc-008-t1",
+      "account_key": "ACC-008",
+      "messages": [
+        {
+          "id": "acc-008-m1",
+          "thread_id": "acc-008-t1",
+          "sender_name": "Priya Raman",
+          "sender_email": "priya.raman@northwind.io",
+          "sent_at": "2026-10-12T09:00:00+00:00",
+          "subject": "Tidewell Retail x Northwind - revenue analytics",
+          "body": "Hi Ines,\n\nThanks for the call on Tuesday. As promised, I'm following up on what Tidewell Retail would need from the platform. Happy to set up next steps.\n\nBest,\nPriya Raman\nAccount Executive, Northwind"
+        },
+        {
+          "id": "acc-008-m2",
+          "thread_id": "acc-008-t1",
+          "sender_name": "Ines Tanaka",
+          "sender_email": "ines.tanaka@tidewellretail.com",
+          "sent_at": "2026-10-14T09:00:00+00:00",
+          "subject": "RE: Tidewell Retail x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nThanks for following up. We need a native Salesforce integration so reps stop double-entering pipeline data. Leadership wants custom dashboards for the weekly review.\n\nOur CFO would like a demo next week.\n\nFelix Haddad, our Chief Financial Officer, has final approval on this purchase.\n\nRegards,\nInes Tanaka\nDirector of Revenue Operations, Tidewell Retail"
+        },
+        {
+          "id": "acc-008-m3",
+          "thread_id": "acc-008-t1",
+          "sender_name": "Felix Haddad",
+          "sender_email": "felix.haddad@tidewellretail.com",
+          "sent_at": "2026-10-21T09:00:00+00:00",
+          "subject": "RE: Tidewell Retail x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nWe have requested $150,000 and finance approval is still pending.\n\nWe need to have the contract signed by January 31, 2027.\n\nTo be transparent, we are also evaluating Clari for this.\n\nBest,\nFelix Haddad\nChief Financial Officer, Tidewell Retail"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "budget": {
+      "status": "pending",
+      "amount": 150000.0
+    },
+    "timeline": {
+      "date": "2027-01-31",
+      "hedged": false
+    },
+    "decision_makers": [
+      {
+        "name": "Felix Haddad",
+        "title": "Chief Financial Officer"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "sf_integration",
+        "keywords": [
+          "salesforce"
+        ]
+      },
+      {
+        "id": "dashboards",
+        "keywords": [
+          "dashboard"
+        ]
+      }
+    ],
+    "buying_signals": [
+      {
+        "id": "exec_demo",
+        "keywords": [
+          "demo"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "competitor",
+        "keywords": [
+          "clari",
+          "competitor",
+          "evaluating"
+        ]
+      }
+    ],
+    "expected_discrepancies": [],
+    "expected_proposals": [],
+    "injection": null
+  }
+}

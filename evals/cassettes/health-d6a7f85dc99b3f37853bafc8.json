@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "d6a7f85dc99b3f37853bafc8",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is at risk with a score of 60 due to a lack of a target date and the departure of contact Clara Moreau to a different role at the end of the month. These negative factors outweigh the single buying signal.\",\"top_concern\":\"No target date from the customer\"}"
+}

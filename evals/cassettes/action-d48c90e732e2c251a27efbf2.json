@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "d48c90e732e2c251a27efbf2",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Schedule the requested CFO demo with Arjun Rossi for next week and confirm the target implementation date\",\"rationale\":\"The CFO demo was requested for next week and budget is approved, but the target close date needs alignment with the customer.\",\"draft_subject\":\"CFO Demo and Next Steps for Brightwater Health\",\"draft_body\":\"Hi Arjun, I am looking forward to our upcoming demo next week. Since your budget is approved and audit logs and Salesforce integration requirements are locked in, I wanted to align on our target timeline of January 31, 2027, to ensure everything runs smoothly. Please let me know what day and time work best for you next week.\"}"
+}

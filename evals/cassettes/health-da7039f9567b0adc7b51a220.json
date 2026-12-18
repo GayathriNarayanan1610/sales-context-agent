@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "da7039f9567b0adc7b51a220",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is at risk primarily because Clara Moreau is moving to a different role at the end of the month and the customer has not provided a target date. Although there is one buying signal, these negative factors heavily impact the health score.\",\"top_concern\":\"Clara Moreau is moving to a different role at the end of the month\"}"
+}

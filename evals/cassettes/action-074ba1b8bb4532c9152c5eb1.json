@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "074ba1b8bb4532c9152c5eb1",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Send an updated pricing proposal for 50 seats aligned with the approved budget of 67000.\",\"rationale\":\"The deal is healthy with approved budget and a target date of 2027-01-03, but the CRM amount differs from the email budget of 67000.\",\"draft_subject\":\"Pricing proposal for 50 seats\",\"draft_body\":\"Hi Clara, I hope you are having a great week. Following your request for pricing on 50 seats, I have prepared a proposal that aligns with your approved budget of 67,000 and accounts for your requirements regarding regional pipeline forecasting and API access for your data team. Could we schedule a brief call this week to review the details and ensure everything meets your expectations for final approval? Best regards,\"}"
+}

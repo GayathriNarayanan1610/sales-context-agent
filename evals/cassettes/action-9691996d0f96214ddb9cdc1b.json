@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "9691996d0f96214ddb9cdc1b",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Schedule a call with Pieter Novak to discuss the purchasing timeline in light of the Q1 spending freeze.\",\"rationale\":\"The trial is loved and budget is approved, but the finance spending freeze through the end of Q1 requires aligning on the exact close and implementation dates.\",\"draft_subject\":\"Northgate Pharma - Next steps and timeline\",\"draft_body\":\"Hi Pieter,\\n\\nI am thrilled to hear the team loved the trial and wants to keep using our platform. Since I know finance announced a spending freeze until the end of Q1, I wanted to touch base regarding your target timeline for final approval and purchase. Do you have 10 minutes this week to connect on next steps so we can ensure everything is aligned for your SOX controls and API access requirements?\\n\\nBest regards,\\n[Your Name]\"}"
+}

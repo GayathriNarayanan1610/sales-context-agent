@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "cd04ddf2c480a5393b447e2a",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is currently healthy with a score of 85, supported positively by one buying signal. There are no notable risks or negative factors affecting this score at this stage.\",\"top_concern\":null}"
+}

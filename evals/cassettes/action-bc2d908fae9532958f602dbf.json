@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "bc2d908fae9532958f602dbf",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Schedule the demo with CFO Arjun Tanaka for next week to discuss the Salesforce integration and audit logs.\",\"rationale\":\"The deal is healthy with an approved budget and an explicit request from the CFO for a demo next week.\",\"draft_subject\":\"Demo scheduling for Saltmarsh Energy\",\"draft_body\":\"Hi Arjun, I understand from your team that you would like a demo next week. I would be happy to walk you through our native Salesforce integration and SOX-compliant audit logs. Please let me know what day and time works best for you.\"}"
+}

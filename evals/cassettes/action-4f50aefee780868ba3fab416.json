@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "4f50aefee780868ba3fab416",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Schedule a call with Ravi Rossi to confirm the final approval process and target timeline.\",\"rationale\":\"The deal is healthy with an approved budget and positive trial feedback, but engagement is limited to a single contact and we need to align on the decision timeline.\",\"draft_subject\":\"Checking in on Arden Biotech's next steps\",\"draft_body\":\"Hi Ravi, I am glad to hear the team loved the trial and wants to keep using our platform for your Salesforce integration and SOX audit log needs. Since you have final approval on this purchase, I wanted to connect briefly to align on your target timeline and see if you need anything else from our side to move things forward. Let me know what time works best for a quick chat this week.\"}"
+}

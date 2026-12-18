@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "28722c131a28856b102342c1",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Send a formal pricing proposal for 50 seats including EU data residency and Okta SSO details\",\"rationale\":\"The deal is healthy with approved budget and clear requirements for EU data residency and Okta SSO, and the customer specifically requested pricing for 50 seats.\",\"draft_subject\":\"Pricing and security details for Silverline Banking\",\"draft_body\":\"Hi Jonas, Following our recent discussions regarding your requirements for EU data residency and Okta SSO, I have put together the pricing details for 50 seats. Could we schedule a brief call this week to review the proposal and ensure everything aligns with your target timeline?\"}"
+}

@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "aca395b5c28d9adf8f788580",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is currently healthy with a score of 80. The positive momentum from the buying signal supports the score, though the target date remains tentative.\",\"top_concern\":\"Target date is tentative\"}"
+}

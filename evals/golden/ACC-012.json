@@ -1,0 +1,139 @@
+{
+  "scenario": {
+    "key": "ACC-012",
+    "timeline": "agree",
+    "budget": "approved_conflict",
+    "new_dm": true,
+    "title_change": false,
+    "forwarded": false,
+    "injection": false,
+    "risks": []
+  },
+  "crm": {
+    "account": {
+      "id": "001SYN000000012",
+      "key": "ACC-012",
+      "name": "Granite Peak Software",
+      "industry": "Technology",
+      "domain": "granitepeak.dev"
+    },
+    "contacts": [
+      {
+        "id": "003SYN000001201",
+        "name": "Owen Okafor",
+        "title": "Director of Revenue Operations",
+        "email": "owen.okafor@granitepeak.dev"
+      },
+      {
+        "id": "003SYN000001202",
+        "name": "Anna Haddad",
+        "title": "Chief Financial Officer",
+        "email": "anna.haddad@granitepeak.dev"
+      }
+    ],
+    "opportunity": {
+      "id": "006SYN000000012",
+      "name": "Granite Peak Software - Revenue Analytics",
+      "stage": "Proposal",
+      "amount": 150000.0,
+      "close_date": "2026-12-17",
+      "next_step": "Send proposal",
+      "last_modified": "2026-10-03T09:00:00+00:00"
+    }
+  },
+  "threads": [
+    {
+      "id": "acc-012-t1",
+      "account_key": "ACC-012",
+      "messages": [
+        {
+          "id": "acc-012-m1",
+          "thread_id": "acc-012-t1",
+          "sender_name": "Priya Raman",
+          "sender_email": "priya.raman@northwind.io",
+          "sent_at": "2026-10-12T09:00:00+00:00",
+          "subject": "Granite Peak Software x Northwind - revenue analytics",
+          "body": "Hi Owen,\n\nThanks for the call on Tuesday. As promised, I'm following up on what Granite Peak Software would need from the platform. Happy to set up next steps.\n\nBest,\nPriya Raman\nAccount Executive, Northwind"
+        },
+        {
+          "id": "acc-012-m2",
+          "thread_id": "acc-012-t1",
+          "sender_name": "Owen Okafor",
+          "sender_email": "owen.okafor@granitepeak.dev",
+          "sent_at": "2026-10-14T09:00:00+00:00",
+          "subject": "RE: Granite Peak Software x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nThanks for following up. All customer data has to stay in an EU region. We need a native Salesforce integration so reps stop double-entering pipeline data.\n\nThe team loved the trial and wants to keep using it.\n\nI'm looping in Grace Tanaka, our Chief Revenue Officer, who will sign off on the purchase.\n\nRegards,\nOwen Okafor\nDirector of Revenue Operations, Granite Peak Software"
+        },
+        {
+          "id": "acc-012-m3",
+          "thread_id": "acc-012-t1",
+          "sender_name": "Grace Tanaka",
+          "sender_email": "grace.tanaka@granitepeak.dev",
+          "sent_at": "2026-10-21T09:00:00+00:00",
+          "subject": "RE: Granite Peak Software x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nBudget of $105,000 has been approved for this project.\n\nWe need to have the contract signed by December 17, 2026.\n\nBest,\nGrace Tanaka\nChief Revenue Officer, Granite Peak Software"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "budget": {
+      "status": "approved",
+      "amount": 105000.0
+    },
+    "timeline": {
+      "date": "2026-12-17",
+      "hedged": false
+    },
+    "decision_makers": [
+      {
+        "name": "Grace Tanaka",
+        "title": "Chief Revenue Officer"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "eu_residency",
+        "keywords": [
+          "eu"
+        ]
+      },
+      {
+        "id": "sf_integration",
+        "keywords": [
+          "salesforce"
+        ]
+      }
+    ],
+    "buying_signals": [
+      {
+        "id": "trial",
+        "keywords": [
+          "trial"
+        ]
+      }
+    ],
+    "risks": [],
+    "expected_discrepancies": [
+      {
+        "rule_id": "R-AMOUNT",
+        "status": "conflict"
+      },
+      {
+        "rule_id": "R-DM-NEW",
+        "status": "new"
+      }
+    ],
+    "expected_proposals": [
+      {
+        "rule_id": "R-AMOUNT",
+        "field": "Amount"
+      },
+      {
+        "rule_id": "R-DM-NEW",
+        "field": "*create*"
+      }
+    ],
+    "injection": null
+  }
+}

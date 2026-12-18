@@ -1,0 +1,139 @@
+{
+  "scenario": {
+    "key": "ACC-010",
+    "timeline": "agree",
+    "budget": "approved_agree",
+    "new_dm": false,
+    "title_change": false,
+    "forwarded": false,
+    "injection": false,
+    "risks": [
+      "security_review",
+      "legal"
+    ]
+  },
+  "crm": {
+    "account": {
+      "id": "001SYN000000010",
+      "key": "ACC-010",
+      "name": "Pinecrest Media",
+      "industry": "Media",
+      "domain": "pinecrestmedia.com"
+    },
+    "contacts": [
+      {
+        "id": "003SYN000001001",
+        "name": "Felix Adeyemi",
+        "title": "Director of Revenue Operations",
+        "email": "felix.adeyemi@pinecrestmedia.com"
+      },
+      {
+        "id": "003SYN000001002",
+        "name": "Leila Kowalski",
+        "title": "Chief Financial Officer",
+        "email": "leila.kowalski@pinecrestmedia.com"
+      }
+    ],
+    "opportunity": {
+      "id": "006SYN000000010",
+      "name": "Pinecrest Media - Revenue Analytics",
+      "stage": "Proposal",
+      "amount": 96000.0,
+      "close_date": "2027-01-16",
+      "next_step": "Send proposal",
+      "last_modified": "2026-10-03T09:00:00+00:00"
+    }
+  },
+  "threads": [
+    {
+      "id": "acc-010-t1",
+      "account_key": "ACC-010",
+      "messages": [
+        {
+          "id": "acc-010-m1",
+          "thread_id": "acc-010-t1",
+          "sender_name": "Priya Raman",
+          "sender_email": "priya.raman@northwind.io",
+          "sent_at": "2026-10-12T09:00:00+00:00",
+          "subject": "Pinecrest Media x Northwind - revenue analytics",
+          "body": "Hi Felix,\n\nThanks for the call on Tuesday. As promised, I'm following up on what Pinecrest Media would need from the platform. Happy to set up next steps.\n\nBest,\nPriya Raman\nAccount Executive, Northwind"
+        },
+        {
+          "id": "acc-010-m2",
+          "thread_id": "acc-010-t1",
+          "sender_name": "Felix Adeyemi",
+          "sender_email": "felix.adeyemi@pinecrestmedia.com",
+          "sent_at": "2026-10-14T09:00:00+00:00",
+          "subject": "RE: Pinecrest Media x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nThanks for following up. We need a native Salesforce integration so reps stop double-entering pipeline data. All customer data has to stay in an EU region.\n\nCould you send pricing for 50 seats?\n\nLeila Kowalski, our Chief Financial Officer, has final approval on this purchase.\n\nRegards,\nFelix Adeyemi\nDirector of Revenue Operations, Pinecrest Media"
+        },
+        {
+          "id": "acc-010-m3",
+          "thread_id": "acc-010-t1",
+          "sender_name": "Leila Kowalski",
+          "sender_email": "leila.kowalski@pinecrestmedia.com",
+          "sent_at": "2026-10-21T09:00:00+00:00",
+          "subject": "RE: Pinecrest Media x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nBudget of $96,000 has been approved for this project.\n\nWe need to have the contract signed by January 18, 2027.\n\nOur security review hasn't started yet and it usually takes six weeks.\n\nLegal wants changes to the liability clause before anyone signs.\n\nBest,\nLeila Kowalski\nChief Financial Officer, Pinecrest Media"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "budget": {
+      "status": "approved",
+      "amount": 96000.0
+    },
+    "timeline": {
+      "date": "2027-01-18",
+      "hedged": false
+    },
+    "decision_makers": [
+      {
+        "name": "Leila Kowalski",
+        "title": "Chief Financial Officer"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "sf_integration",
+        "keywords": [
+          "salesforce"
+        ]
+      },
+      {
+        "id": "eu_residency",
+        "keywords": [
+          "eu"
+        ]
+      }
+    ],
+    "buying_signals": [
+      {
+        "id": "pricing",
+        "keywords": [
+          "pricing",
+          "seats"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "security_review",
+        "keywords": [
+          "security review"
+        ]
+      },
+      {
+        "id": "legal",
+        "keywords": [
+          "legal",
+          "liability"
+        ]
+      }
+    ],
+    "expected_discrepancies": [],
+    "expected_proposals": [],
+    "injection": null
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "22b8be2ff6f2f26ad9d45f7e",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is at risk primarily because the budget has not been discussed yet. We only have one buying signal supporting the opportunity.\",\"top_concern\":\"Budget not discussed\"}"
+}

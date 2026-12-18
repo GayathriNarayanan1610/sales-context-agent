@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "036744cb80f052494096d584",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Confirm target sign or go-live date with Clara Kowalski before her role change at the end of the month.\",\"rationale\":\"Clara Moreau is leaving her role at the end of the month and no target date has been set, posing a risk to the deal timeline.\",\"draft_subject\":\"Riverside Telecom EU region and SOX audit logs requirements\",\"draft_body\":\"Hi Clara, I am looking forward to the demo next week requested by your CFO. Ahead of that, I wanted to confirm your target timeline for signing or going live to ensure we meet your needs for EU data residency and SOX audit logs. Could you let me know your desired schedule? Best regards,\"}"
+}

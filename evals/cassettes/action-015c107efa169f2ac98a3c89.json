@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "015c107efa169f2ac98a3c89",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Ask Tomas Fischer to confirm the budget and approve the order form.\",\"rationale\":\"The deal is at risk because the budget has not been discussed despite the request for the order form.\",\"draft_subject\":\"Order form and budget confirmation for Meridian Foods\",\"draft_body\":\"Hi Tomas,\\n\\nI have sent over the requested order form to get the paperwork started for your regional pipeline forecasting and API access requirements. Before we finalize everything, could you please let me know your budget range for this purchase and confirm your final approval timeline?\\n\\nBest regards,\\n[Your Name]\"}"
+}

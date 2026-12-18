@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "b4d7648af630d7372249bd4d",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Email Grace Tanaka and the evaluation team to confirm alignment on budget and finalize the Salesforce integration requirements.\",\"rationale\":\"The deal is healthy and budget is approved, but we need to address the budget discrepancy and engage the new decision-maker, Grace Tanaka.\",\"draft_subject\":\"Next steps for Granite Peak Software and our platform\",\"draft_body\":\"Hi Grace, I'm glad the team loved the trial and wants to keep using the platform. As we look toward finalizing things by December 17, 2026, I want to ensure we are fully aligned on the investment details and your native Salesforce integration requirements to keep your reps from double-entering data. Could we schedule a quick call this week to review the final details and ensure all your customer data requirements for the EU region are locked in?\"}"
+}

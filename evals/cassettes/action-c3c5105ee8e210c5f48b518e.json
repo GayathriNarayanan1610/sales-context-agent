@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "c3c5105ee8e210c5f48b518e",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Reach out to Ravi Rossi to schedule a discussion and involve additional stakeholders in the evaluation.\",\"rationale\":\"The deal is healthy with an approved budget, but engagement is limited to only one contact while Ravi Rossi has final approval.\",\"draft_subject\":\"Following up on the trial and next steps\",\"draft_body\":\"Hi Ravi, I am glad to hear that the team loved the trial and wants to keep using our platform. Since you hold final approval for this purchase, I would love to schedule a brief call to review how our native Salesforce integration and SOX-compliant audit logs support your goals. Who else from your team should we include in this discussion? Best regards,\"}"
+}

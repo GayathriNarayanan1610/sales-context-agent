@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "bb5bd74d33243bf95da6911a",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is at risk primarily because budget approval is still pending and the prospect is evaluating a competitor, Clari. Although there is one positive buying signal, these unresolved hurdles are weighing down the score.\",\"top_concern\":\"Evaluating Clari\"}"
+}

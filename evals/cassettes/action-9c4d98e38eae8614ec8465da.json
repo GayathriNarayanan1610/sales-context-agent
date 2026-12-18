@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "9c4d98e38eae8614ec8465da",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Initiate the security review process and schedule a legal call to discuss the liability clause changes\",\"rationale\":\"The deal health is at risk because the six-week security review has not started and legal requires changes to the liability clause.\",\"draft_subject\":\"Next steps for Pinecrest Media security and legal reviews\",\"draft_body\":\"Hi Leila, I hope you are having a great week. To ensure we stay on track for your target date of January 18, 2027, I wanted to help us kick off the security review process. Additionally, please let me know when your legal team is available to discuss the requested changes to the liability clause so we can get those finalized. Best regards,\"}"
+}

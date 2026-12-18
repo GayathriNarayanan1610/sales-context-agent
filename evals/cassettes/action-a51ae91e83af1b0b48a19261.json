@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "a51ae91e83af1b0b48a19261",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Schedule the requested demo with the CFO and Grace Iyer for next week\",\"rationale\":\"The CFO requested a demo for next week and Grace Iyer, VP of Sales, has final approval.\",\"draft_subject\":\"Demo scheduling for Halden Logistics\",\"draft_body\":\"Hi Grace, I hope you are having a great week. I would love to get the demo scheduled for your CFO next week as requested. Please let me know what days and times work best for your team so we can review the regional pipeline forecasting and SOX audit logs together.\"}"
+}

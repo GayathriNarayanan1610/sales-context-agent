@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "e0408c52b8929f829999ad2a",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is at risk with a score of 65 due to pending budget approval and evaluation of competitor Clari. Despite one positive buying signal, these factors are currently weighing down the health of the deal.\",\"top_concern\":\"Budget approval pending\"}"
+}

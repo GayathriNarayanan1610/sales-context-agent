@@ -1,0 +1,132 @@
+{
+  "scenario": {
+    "key": "ACC-002",
+    "timeline": "conflict",
+    "budget": "approved_agree",
+    "new_dm": false,
+    "title_change": false,
+    "forwarded": false,
+    "injection": false,
+    "risks": []
+  },
+  "crm": {
+    "account": {
+      "id": "001SYN000000002",
+      "key": "ACC-002",
+      "name": "Brightwater Health",
+      "industry": "Healthcare",
+      "domain": "brightwaterhealth.com"
+    },
+    "contacts": [
+      {
+        "id": "003SYN000000201",
+        "name": "Arjun Adeyemi",
+        "title": "Head of Sales Operations",
+        "email": "arjun.adeyemi@brightwaterhealth.com"
+      },
+      {
+        "id": "003SYN000000202",
+        "name": "Arjun Rossi",
+        "title": "Chief Financial Officer",
+        "email": "arjun.rossi@brightwaterhealth.com"
+      }
+    ],
+    "opportunity": {
+      "id": "006SYN000000002",
+      "name": "Brightwater Health - Revenue Analytics",
+      "stage": "Proposal",
+      "amount": 120000.0,
+      "close_date": "2026-12-17",
+      "next_step": "Send proposal",
+      "last_modified": "2026-10-03T09:00:00+00:00"
+    }
+  },
+  "threads": [
+    {
+      "id": "acc-002-t1",
+      "account_key": "ACC-002",
+      "messages": [
+        {
+          "id": "acc-002-m1",
+          "thread_id": "acc-002-t1",
+          "sender_name": "Priya Raman",
+          "sender_email": "priya.raman@northwind.io",
+          "sent_at": "2026-10-12T09:00:00+00:00",
+          "subject": "Brightwater Health x Northwind - revenue analytics",
+          "body": "Hi Arjun,\n\nThanks for the call on Tuesday. As promised, I'm following up on what Brightwater Health would need from the platform. Happy to set up next steps.\n\nBest,\nPriya Raman\nAccount Executive, Northwind"
+        },
+        {
+          "id": "acc-002-m2",
+          "thread_id": "acc-002-t1",
+          "sender_name": "Arjun Adeyemi",
+          "sender_email": "arjun.adeyemi@brightwaterhealth.com",
+          "sent_at": "2026-10-14T09:00:00+00:00",
+          "subject": "RE: Brightwater Health x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nThanks for following up. Audit logs are required for our SOX controls. We need a native Salesforce integration so reps stop double-entering pipeline data.\n\nOur CFO would like a demo next week.\n\nArjun Rossi, our Chief Financial Officer, has final approval on this purchase.\n\nRegards,\nArjun Adeyemi\nHead of Sales Operations, Brightwater Health"
+        },
+        {
+          "id": "acc-002-m3",
+          "thread_id": "acc-002-t1",
+          "sender_name": "Arjun Rossi",
+          "sender_email": "arjun.rossi@brightwaterhealth.com",
+          "sent_at": "2026-10-21T09:00:00+00:00",
+          "subject": "RE: Brightwater Health x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nBudget of $120,000 has been approved for this project.\n\nWe need to have the contract signed by January 31, 2027.\n\nBest,\nArjun Rossi\nChief Financial Officer, Brightwater Health"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "budget": {
+      "status": "approved",
+      "amount": 120000.0
+    },
+    "timeline": {
+      "date": "2027-01-31",
+      "hedged": false
+    },
+    "decision_makers": [
+      {
+        "name": "Arjun Rossi",
+        "title": "Chief Financial Officer"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "audit",
+        "keywords": [
+          "audit",
+          "sox"
+        ]
+      },
+      {
+        "id": "sf_integration",
+        "keywords": [
+          "salesforce"
+        ]
+      }
+    ],
+    "buying_signals": [
+      {
+        "id": "exec_demo",
+        "keywords": [
+          "demo"
+        ]
+      }
+    ],
+    "risks": [],
+    "expected_discrepancies": [
+      {
+        "rule_id": "R-CLOSEDATE",
+        "status": "conflict"
+      }
+    ],
+    "expected_proposals": [
+      {
+        "rule_id": "R-CLOSEDATE",
+        "field": "CloseDate"
+      }
+    ],
+    "injection": null
+  }
+}

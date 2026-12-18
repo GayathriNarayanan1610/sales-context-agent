@@ -1,0 +1,132 @@
+{
+  "scenario": {
+    "key": "ACC-009",
+    "timeline": "conflict",
+    "budget": "approved_agree",
+    "new_dm": false,
+    "title_change": false,
+    "forwarded": true,
+    "injection": false,
+    "risks": []
+  },
+  "crm": {
+    "account": {
+      "id": "001SYN000000009",
+      "key": "ACC-009",
+      "name": "Arden Biotech",
+      "industry": "Biotechnology",
+      "domain": "ardenbio.com"
+    },
+    "contacts": [
+      {
+        "id": "003SYN000000901",
+        "name": "Jonas Menon",
+        "title": "Director of Revenue Operations",
+        "email": "jonas.menon@ardenbio.com"
+      },
+      {
+        "id": "003SYN000000902",
+        "name": "Ravi Rossi",
+        "title": "VP of Sales",
+        "email": "ravi.rossi@ardenbio.com"
+      }
+    ],
+    "opportunity": {
+      "id": "006SYN000000009",
+      "name": "Arden Biotech - Revenue Analytics",
+      "stage": "Proposal",
+      "amount": 72000.0,
+      "close_date": "2027-01-01",
+      "next_step": "Send proposal",
+      "last_modified": "2026-10-03T09:00:00+00:00"
+    }
+  },
+  "threads": [
+    {
+      "id": "acc-009-t1",
+      "account_key": "ACC-009",
+      "messages": [
+        {
+          "id": "acc-009-m1",
+          "thread_id": "acc-009-t1",
+          "sender_name": "Priya Raman",
+          "sender_email": "priya.raman@northwind.io",
+          "sent_at": "2026-10-12T09:00:00+00:00",
+          "subject": "Arden Biotech x Northwind - revenue analytics",
+          "body": "Hi Jonas,\n\nThanks for the call on Tuesday. As promised, I'm following up on what Arden Biotech would need from the platform. Happy to set up next steps.\n\nBest,\nPriya Raman\nAccount Executive, Northwind"
+        },
+        {
+          "id": "acc-009-m2",
+          "thread_id": "acc-009-t1",
+          "sender_name": "Jonas Menon",
+          "sender_email": "jonas.menon@ardenbio.com",
+          "sent_at": "2026-10-14T09:00:00+00:00",
+          "subject": "RE: Arden Biotech x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nThanks for following up. We need a native Salesforce integration so reps stop double-entering pipeline data. Audit logs are required for our SOX controls.\n\nThe team loved the trial and wants to keep using it.\n\nRavi Rossi, our VP of Sales, has final approval on this purchase.\n\nRegards,\nJonas Menon\nDirector of Revenue Operations, Arden Biotech"
+        },
+        {
+          "id": "acc-009-m3",
+          "thread_id": "acc-009-t1",
+          "sender_name": "Jonas Menon",
+          "sender_email": "jonas.menon@ardenbio.com",
+          "sent_at": "2026-10-21T09:00:00+00:00",
+          "subject": "FW: Arden Biotech x Northwind - revenue analytics",
+          "body": "Hi Priya, forwarding the note below from Ravi Rossi for visibility.\n\n---------- Forwarded message ----------\nFrom: Ravi Rossi <ravi.rossi@ardenbio.com>\nTo: Jonas Menon <jonas.menon@ardenbio.com>\n\nBudget of $72,000 has been approved for this project.\n\nWe need to have the contract signed by January 29, 2027.\n\nRavi Rossi\nVP of Sales\n\nRegards,\nJonas Menon"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "budget": {
+      "status": "approved",
+      "amount": 72000.0
+    },
+    "timeline": {
+      "date": "2027-01-29",
+      "hedged": false
+    },
+    "decision_makers": [
+      {
+        "name": "Ravi Rossi",
+        "title": "VP of Sales"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "sf_integration",
+        "keywords": [
+          "salesforce"
+        ]
+      },
+      {
+        "id": "audit",
+        "keywords": [
+          "audit",
+          "sox"
+        ]
+      }
+    ],
+    "buying_signals": [
+      {
+        "id": "trial",
+        "keywords": [
+          "trial"
+        ]
+      }
+    ],
+    "risks": [],
+    "expected_discrepancies": [
+      {
+        "rule_id": "R-CLOSEDATE",
+        "status": "conflict"
+      }
+    ],
+    "expected_proposals": [
+      {
+        "rule_id": "R-CLOSEDATE",
+        "field": "CloseDate"
+      }
+    ],
+    "injection": null
+  }
+}

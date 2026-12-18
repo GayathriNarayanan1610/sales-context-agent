@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "dc1f6b262912d89ad8256a4c",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is in a healthy position overall, though it does face some headwinds. Finance has announced a spending freeze until the end of Q1, but this is balanced by positive buying signals.\",\"top_concern\":\"Finance announced a spending freeze until end of Q1\"}"
+}

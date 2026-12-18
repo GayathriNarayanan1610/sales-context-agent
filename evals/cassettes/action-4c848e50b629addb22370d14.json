@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "4c848e50b629addb22370d14",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Schedule the requested demo with CFO Felix Haddad for next week and prepare comparison points against Clari highlighting our native Salesforce integration and custom dashboards.\",\"rationale\":\"The deal is at risk due to pending budget approval and an active evaluation of competitor Clari, making it crucial to engage CFO Felix Haddad directly with our key differentiators.\",\"draft_subject\":\"Following up: Demo for Felix Haddad next week\",\"draft_body\":\"Hi Felix, I am following up to schedule the demo for next week as requested. We are looking forward to showing you how our native Salesforce integration eliminates double-entering pipeline data and how our custom dashboards support weekly leadership reviews. Please let me know what day and time works best for your schedule. Best regards,\"}"
+}

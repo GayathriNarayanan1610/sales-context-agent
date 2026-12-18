@@ -1,0 +1,14 @@
+# Default gitleaks rules, plus two narrow allowlists for hex digests that the
+# generic-api-key rule mistakes for secrets. Both match whole lines only.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Cassette lookup keys and idempotency-key fixtures (hex digests, not secrets)"
+regexTarget = "line"
+regexes = [
+  # evals/cassettes/*.json line 3: the request hash that names the file
+  '''^\s*"key": "[0-9a-f]{24}",?\s*$''',
+  # web/src/test/fixtures/api.json: CRM-writer idempotency keys
+  '''^\s*"idempotency_key": "[0-9a-f]{32}",?\s*$''',
+]

@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "0f4e6a6b857e4f92426c9944",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Send a pricing proposal for 50 seats along with confirmation of EU data residency and Okta single sign-on support.\",\"rationale\":\"The budget is approved and Jonas Lindqvist requires confirmation on EU data residency and Okta integration before giving final approval.\",\"draft_subject\":\"Pricing and Technical Requirements for Silverline Banking\",\"draft_body\":\"Hi Jonas, Thanks for your interest in our platform. Per your request, I am putting together the pricing details for 50 seats. I also wanted to confirm that we fully support EU data residency as well as single sign-on through Okta to meet your security requirements. Once you review the pricing, please let me know if you would like to schedule a brief call to finalize the details before your target date.\"}"
+}

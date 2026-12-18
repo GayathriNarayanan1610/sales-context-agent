@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "e38beb6d3a0675777947aebd",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is currently healthy with a score of 75, supported by 1 buying signal. However, it is being weighed down because only one customer contact is engaging.\",\"top_concern\":\"Only one customer contact is engaging\"}"
+}

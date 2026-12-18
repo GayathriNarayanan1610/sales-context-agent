@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "f7ec58a3da3a4a8fa255af6c",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Schedule the demo with CFO Arjun Tanaka for next week and confirm the specific agenda items\",\"rationale\":\"Arjun Tanaka requested a demo for next week and has final approval authority, making this the critical next step to advance the deal.\",\"draft_subject\":\"Demo scheduling and agenda for Saltmarsh Energy\",\"draft_body\":\"Hi Arjun, I am looking forward to connecting next week for the demo. To ensure we address your key priorities, please let me know what specific areas you would like to focus on during our session. Best regards.\"}"
+}

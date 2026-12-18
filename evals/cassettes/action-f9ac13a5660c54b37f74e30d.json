@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "f9ac13a5660c54b37f74e30d",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Send an updated proposal to Grace Tanaka addressing the approved budget amount of 105000.0 and add her to the CRM contacts.\",\"rationale\":\"The email budget differs from the CRM amount by 30% and Grace Tanaka is the final decision-maker who needs to be engaged directly.\",\"draft_subject\":\"Updated proposal for Granite Peak Software\",\"draft_body\":\"Hi Grace, It is great to hear that the team loved the trial and wants to keep using our platform with the native Salesforce integration and EU data residency. Based on your approved budget of 105,000, I have updated our proposal to align with this figure. Could we schedule a brief call this week to review the finalized terms and discuss next steps for your target date of December 17, 2026? Best regards,\"}"
+}

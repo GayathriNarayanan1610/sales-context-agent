@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "30dec181a8a1d279335f8f3e",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is at risk primarily because the security review has not started yet and takes six weeks, alongside required liability clause changes by legal. While there is one buying signal, these critical hurdles are currently weighing down the score.\",\"top_concern\":\"Security review not started and takes six weeks\"}"
+}

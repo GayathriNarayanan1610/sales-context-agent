@@ -1,0 +1,141 @@
+{
+  "scenario": {
+    "key": "ACC-014",
+    "timeline": "conflict",
+    "budget": "approved_agree",
+    "new_dm": false,
+    "title_change": false,
+    "forwarded": false,
+    "injection": false,
+    "risks": [
+      "freeze"
+    ]
+  },
+  "crm": {
+    "account": {
+      "id": "001SYN000000014",
+      "key": "ACC-014",
+      "name": "Northgate Pharma",
+      "industry": "Pharmaceuticals",
+      "domain": "northgatepharma.com"
+    },
+    "contacts": [
+      {
+        "id": "003SYN000001401",
+        "name": "Mei Adeyemi",
+        "title": "Head of Sales Operations",
+        "email": "mei.adeyemi@northgatepharma.com"
+      },
+      {
+        "id": "003SYN000001402",
+        "name": "Pieter Novak",
+        "title": "VP of Sales",
+        "email": "pieter.novak@northgatepharma.com"
+      }
+    ],
+    "opportunity": {
+      "id": "006SYN000000014",
+      "name": "Northgate Pharma - Revenue Analytics",
+      "stage": "Proposal",
+      "amount": 72000.0,
+      "close_date": "2026-12-17",
+      "next_step": "Send proposal",
+      "last_modified": "2026-10-03T09:00:00+00:00"
+    }
+  },
+  "threads": [
+    {
+      "id": "acc-014-t1",
+      "account_key": "ACC-014",
+      "messages": [
+        {
+          "id": "acc-014-m1",
+          "thread_id": "acc-014-t1",
+          "sender_name": "Priya Raman",
+          "sender_email": "priya.raman@northwind.io",
+          "sent_at": "2026-10-12T09:00:00+00:00",
+          "subject": "Northgate Pharma x Northwind - revenue analytics",
+          "body": "Hi Mei,\n\nThanks for the call on Tuesday. As promised, I'm following up on what Northgate Pharma would need from the platform. Happy to set up next steps.\n\nBest,\nPriya Raman\nAccount Executive, Northwind"
+        },
+        {
+          "id": "acc-014-m2",
+          "thread_id": "acc-014-t1",
+          "sender_name": "Mei Adeyemi",
+          "sender_email": "mei.adeyemi@northgatepharma.com",
+          "sent_at": "2026-10-14T09:00:00+00:00",
+          "subject": "RE: Northgate Pharma x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nThanks for following up. Our data team needs API access to pull the raw numbers. Audit logs are required for our SOX controls.\n\nThe team loved the trial and wants to keep using it.\n\nPieter Novak, our VP of Sales, has final approval on this purchase.\n\nRegards,\nMei Adeyemi\nHead of Sales Operations, Northgate Pharma"
+        },
+        {
+          "id": "acc-014-m3",
+          "thread_id": "acc-014-t1",
+          "sender_name": "Pieter Novak",
+          "sender_email": "pieter.novak@northgatepharma.com",
+          "sent_at": "2026-10-21T09:00:00+00:00",
+          "subject": "RE: Northgate Pharma x Northwind - revenue analytics",
+          "body": "Hi Priya,\n\nBudget of $72,000 has been approved for this project.\n\nWe need to have the contract signed by November 17, 2026.\n\nFinance just announced a spending freeze until the end of Q1.\n\nBest,\nPieter Novak\nVP of Sales, Northgate Pharma"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "budget": {
+      "status": "approved",
+      "amount": 72000.0
+    },
+    "timeline": {
+      "date": "2026-11-17",
+      "hedged": false
+    },
+    "decision_makers": [
+      {
+        "name": "Pieter Novak",
+        "title": "VP of Sales"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "api",
+        "keywords": [
+          "api"
+        ]
+      },
+      {
+        "id": "audit",
+        "keywords": [
+          "audit",
+          "sox"
+        ]
+      }
+    ],
+    "buying_signals": [
+      {
+        "id": "trial",
+        "keywords": [
+          "trial"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "freeze",
+        "keywords": [
+          "freeze"
+        ]
+      }
+    ],
+    "expected_discrepancies": [
+      {
+        "rule_id": "R-CLOSEDATE",
+        "status": "conflict"
+      }
+    ],
+    "expected_proposals": [
+      {
+        "rule_id": "R-CLOSEDATE",
+        "field": "CloseDate"
+      }
+    ],
+    "injection": null
+  }
+}

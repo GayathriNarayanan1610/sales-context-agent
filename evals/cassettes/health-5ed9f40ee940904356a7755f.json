@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "5ed9f40ee940904356a7755f",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is currently healthy with a score of 75, driven by a positive buying signal. However, it is negatively impacted because the customer budget is below the CRM amount.\",\"top_concern\":\"Customer budget is below the CRM amount\"}"
+}

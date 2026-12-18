@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "ab7d8149e98475ddd675b1cc",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Email Clara Kowalski to confirm the CFO demo schedule for next week and establish a target sign-off date, given that Clara Moreau is transitioning roles at the end of the month.\",\"rationale\":\"The deal is at risk due to an impending contact departure and no target date, making it essential to align with the final approver, Clara Kowalski.\",\"draft_subject\":\"Following up: Riverside Telecom demo and timeline\",\"draft_body\":\"Hi Clara, I hope you are having a good week. Since Clara Moreau is transitioning to a new role at the end of the month, I wanted to reconnect with you regarding next week's demo with your CFO. Could you let me know what day and time works best for that session? Additionally, please let me know your target timeframe for finalizing this purchase so we can ensure everything is aligned for your EU data residency and SOX audit log requirements. Best regards,\"}"
+}

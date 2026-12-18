@@ -1,0 +1,6 @@
+{
+  "task": "action",
+  "key": "3bac0a9fa8618f2456345b8f",
+  "schema": "ActionDraft",
+  "response": "{\"action\":\"Send the order form to Daniel Rossi to initiate the paperwork.\",\"rationale\":\"The customer requested the order form, budget is approved, and Daniel Rossi has final approval.\",\"draft_subject\":\"Order Form for Lumen Freight\",\"draft_body\":\"Hi Daniel, it is great to move forward with Lumen Freight. Per your request, I have attached the order form so we can begin the paperwork. Please let me know if you have any final questions before signing.\"}"
+}

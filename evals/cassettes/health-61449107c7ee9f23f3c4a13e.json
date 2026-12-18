@@ -1,0 +1,6 @@
+{
+  "task": "health",
+  "key": "61449107c7ee9f23f3c4a13e",
+  "schema": "HealthNarrative",
+  "response": "{\"summary\":\"This deal is currently at risk due to pending security and legal reviews that require attention. Although there is one buying signal, unresolved liability clause changes and a six-week security review process are pulling the score down.\",\"top_concern\":\"Security review has not started yet and takes six weeks\"}"
+}
