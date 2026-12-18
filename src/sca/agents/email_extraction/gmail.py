@@ -6,12 +6,14 @@ Each message's text/plain body is decoded and quoted history is stripped, so one
 words are not attributed to the reply that quoted them.
 
 Auth: `sca gmail-auth` runs the OAuth installed-app flow once and saves a refresh token to
-.secrets/gmail-token.json (gitignored). Phase 4 moves it to Secret Manager.
+.secrets/gmail-token.json (gitignored). On Cloud Run the same file is mounted read-only from
+Secret Manager (SCA_GMAIL_TOKEN_FILE); the refresh token in it does not change.
 """
 
 from __future__ import annotations
 
 import base64
+import contextlib
 import re
 from datetime import UTC, datetime
 from email.utils import parseaddr
@@ -44,7 +46,9 @@ def load_access_token(token_file: Path) -> str:
     creds = Credentials.from_authorized_user_file(str(token_file), SCOPES)  # type: ignore[no-untyped-call]
     if not creds.valid:
         creds.refresh(Request())
-        token_file.write_text(creds.to_json())
+        # keep the fresh access token; a Secret Manager mount is read-only, which is fine
+        with contextlib.suppress(OSError):
+            token_file.write_text(creds.to_json())
     return str(creds.token)
 
 

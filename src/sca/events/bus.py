@@ -2,7 +2,8 @@
 
 Producers: the Gmail and Salesforce watchers, and `sca trigger`. Consumer: `EventWorker`.
 Locally Pub/Sub runs in its emulator (docker compose service `pubsub`), with
-PUBSUB_EMULATOR_HOST set; Phase 4 points the same code at real Pub/Sub.
+PUBSUB_EMULATOR_HOST set. On Cloud Run the watchers publish to real Pub/Sub and the
+worker receives events by push (sca.events.push) instead of pulling.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import json
+import os
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -60,7 +62,12 @@ class InMemoryBus:
 
 
 class PubSubBus:
-    """Google Cloud Pub/Sub with synchronous pull (simple, works with the emulator)."""
+    """Google Cloud Pub/Sub with synchronous pull (simple, works with the emulator).
+
+    In the emulator it creates its topic and subscription. Against real Pub/Sub it only
+    publishes and pulls: the resources come from Terraform, and the runtime service accounts
+    have no permission to create them.
+    """
 
     def __init__(self, project: str, topic: str, subscription: str) -> None:
         from google.api_core.exceptions import AlreadyExists
@@ -70,6 +77,8 @@ class PubSubBus:
         self._sub = pubsub_v1.SubscriberClient()
         self._topic = self._pub.topic_path(project, topic)
         self._subscription = self._sub.subscription_path(project, subscription)
+        if not os.environ.get("PUBSUB_EMULATOR_HOST"):
+            return  # real Pub/Sub: Terraform owns the topic and subscriptions
         with contextlib.suppress(AlreadyExists):
             self._pub.create_topic(request={"name": self._topic})
         with contextlib.suppress(AlreadyExists):

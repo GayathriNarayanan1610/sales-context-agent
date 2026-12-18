@@ -1,0 +1,31 @@
+# Copy to terraform.tfvars (gitignored) and fill in. No secrets here: they go to Secret Manager.
+project_id  = "your-gcp-project"
+region      = "europe-west1"
+github_repo = "your-github-user/sales-context-agent"
+
+google_client_id = "1234567890-abc.apps.googleusercontent.com"
+reviewer_emails  = ["you@example.com"]
+
+app_env = {
+  SCA_ENVIRONMENT   = "gcp"
+  SCA_CRM_MODE      = "mock"   # salesforce once the sf-* secrets and SCA_SF_DOMAIN are set
+  SCA_LLM_MODE      = "replay" # live once an LLM key secret is populated
+  SCA_EMAIL_SOURCE  = "synthetic"
+  SCA_SELLER_DOMAIN = "northwind.io"
+  # SCA_SF_DOMAIN           = "yourname-dev-ed.develop.my.salesforce.com"
+  # SCA_ANTHROPIC_MODEL     = "claude-sonnet-5-5"
+  # SCA_LANGFUSE_PUBLIC_KEY = "pk-lf-..."
+  # SCA_MEMORY_ENABLED      = "true"
+}
+
+# Secrets you have added a value for (see `terraform output secrets_to_populate`)
+populated_secrets = [
+  # "anthropic-api-key",
+  # "langfuse-secret-key",
+]
+
+watch_salesforce = false
+watch_gmail      = false
+
+# Set false only to tear a demo down with `terraform destroy`
+deletion_protection = true

@@ -26,10 +26,10 @@ from sca.services.agents import (
     LocalRiskPort,
     RemoteEmailPort,
     RemoteRiskPort,
+    agent_client,
     make_email_service,
     make_risk_agent,
 )
-from sca.shared.a2a import A2AAgentClient
 from sca.shared.llm import LLMClient, build_llm_client
 from sca.shared.schemas import (
     AuditEvent,
@@ -148,18 +148,13 @@ def build_deps(
 ) -> Deps:
     llm = llm or build_llm_client(settings, tracer)
     crm = build_crm_adapter(settings)
-    token = settings.a2a_token.get_secret_value() if settings.a2a_token else None
     email = (
-        RemoteEmailPort(
-            A2AAgentClient(settings.email_agent_url, token=token, timeout_s=settings.a2a_timeout_s)
-        )
+        RemoteEmailPort(agent_client(settings, settings.email_agent_url))
         if settings.email_agent_url
         else LocalEmailPort(make_email_service(settings, llm), tracer)
     )
     risk = (
-        RemoteRiskPort(
-            A2AAgentClient(settings.risk_agent_url, token=token, timeout_s=settings.a2a_timeout_s)
-        )
+        RemoteRiskPort(agent_client(settings, settings.risk_agent_url))
         if settings.risk_agent_url
         else LocalRiskPort(make_risk_agent(settings, llm), tracer)
     )

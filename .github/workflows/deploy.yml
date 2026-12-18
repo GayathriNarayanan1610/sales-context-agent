@@ -1,0 +1,53 @@
+name: deploy
+
+# Deploys main to Cloud Run after CI has passed on it. Nothing runs until the repository
+# variables below are set (from `terraform output`), so forks and fresh clones stay green.
+#   GCP_PROJECT_ID, GCP_REGION, GCP_WIF_PROVIDER, GCP_DEPLOYER_SA, SCA_API_URL,
+#   SCA_GOOGLE_CLIENT_ID (optional)
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write # OIDC token for Workload Identity Federation
+
+jobs:
+  deploy:
+    if: >-
+      vars.GCP_PROJECT_ID != '' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build, push and roll out
+        env:
+          PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          REGION: ${{ vars.GCP_REGION }}
+          API_URL: ${{ vars.SCA_API_URL }}
+          GOOGLE_CLIENT_ID: ${{ vars.SCA_GOOGLE_CLIENT_ID }}
+          TAG: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: bash infra/scripts/deploy.sh
+
+      - name: Smoke test
+        env:
+          API_URL: ${{ vars.SCA_API_URL }}
+        run: curl --fail --silent --show-error --retry 5 --retry-delay 5 "${API_URL}/healthz"

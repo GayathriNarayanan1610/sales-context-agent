@@ -10,6 +10,7 @@ Run:  uv run python -m sca.mcp_server.server            (stdio, for Claude Deskt
 
 from __future__ import annotations
 
+import os
 import sys
 from typing import Any
 
@@ -85,7 +86,8 @@ def main() -> None:
     api = httpx.AsyncClient(base_url=s.api_url, headers={"X-API-Key": key}, timeout=300)
     mcp = build_mcp(api)
     if "--http" in sys.argv:
-        mcp.run("streamable-http", host="0.0.0.0", port=8200)  # noqa: S104 (container)
+        port = int(os.environ.get("PORT", "8200"))  # Cloud Run sets PORT
+        mcp.run("streamable-http", host="0.0.0.0", port=port)  # noqa: S104 (container)
     else:
         mcp.run("stdio")
 

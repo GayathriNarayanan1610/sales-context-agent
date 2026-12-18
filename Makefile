@@ -1,5 +1,6 @@
 .PHONY: install check lint type test test-pg eval record live-eval demo data up down stack logs api \
-	web web-install web-check pubsub worker watch watch-stack trigger injection-eval
+	web web-install web-check pubsub worker watch watch-stack trigger injection-eval \
+	tf-init tf-validate tf-plan tf-apply deploy-bootstrap deploy
 
 install:            ## create .venv and install everything, plus git hooks
 	uv sync
@@ -75,6 +76,31 @@ trigger:            ## publish a manual event: make trigger ACCOUNT=ACC-002
 injection-eval: export SCA_INJECTION_CLASSIFIER := true
 injection-eval:     ## injection suite with the ONNX classifier (needs `uv sync --extra guard`)
 	uv run pytest evals/suites/test_injection.py -s -q
+
+# --- Phase 4: GCP (Cloud Run + Cloud SQL + Pub/Sub), see README "Deploy to GCP" ---
+TF := terraform -chdir=infra/terraform
+REGION ?= europe-west1
+
+tf-init:            ## terraform init with the GCS state bucket: make tf-init PROJECT_ID=...
+	$(TF) init -backend-config="bucket=$(PROJECT_ID)-tfstate"
+
+tf-validate:        ## format check + validate, no GCP access needed
+	$(TF) fmt -check -recursive
+	$(TF) init -backend=false -input=false
+	$(TF) validate
+
+tf-plan:
+	$(TF) plan -out=sca.tfplan
+
+tf-apply:
+	$(TF) apply sca.tfplan
+
+deploy-bootstrap:   ## first image push, before the services exist: make deploy-bootstrap PROJECT_ID=...
+	PROJECT_ID=$(PROJECT_ID) REGION=$(REGION) GOOGLE_CLIENT_ID=$(GOOGLE_CLIENT_ID) TAG=bootstrap bash infra/scripts/deploy.sh --push-only
+
+deploy:             ## build, push and roll every Cloud Run service: make deploy PROJECT_ID=...
+	PROJECT_ID=$(PROJECT_ID) REGION=$(REGION) GOOGLE_CLIENT_ID=$(GOOGLE_CLIENT_ID) \
+		bash infra/scripts/deploy.sh
 
 logs:
 	docker compose --profile stack logs -f --tail=50

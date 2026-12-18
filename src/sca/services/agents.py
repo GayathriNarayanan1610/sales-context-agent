@@ -23,6 +23,7 @@ from sca.agents.risk_health.agent import RiskHealthAgent
 from sca.config import Settings, get_settings
 from sca.memory.threads import LiteLLMEmbedder, PgVectorStore, ThreadMemory
 from sca.shared.a2a import A2AAgentClient, build_agent_app
+from sca.shared.gcp_auth import CallerCheck, IdTokenAuth, split_emails
 from sca.shared.guard import build_guard
 from sca.shared.llm import LLMClient, build_llm_client
 from sca.shared.schemas import (
@@ -165,6 +166,21 @@ def _token(settings: Settings) -> str | None:
     return settings.a2a_token.get_secret_value() if settings.a2a_token else None
 
 
+def _caller_check(settings: Settings, public_url: str) -> CallerCheck | None:
+    if settings.a2a_auth != "google":
+        return None
+    return CallerCheck(public_url, split_emails(settings.a2a_allowed_callers))
+
+
+def agent_client(settings: Settings, url: str) -> A2AAgentClient:
+    """The supervisor's client for one agent, authenticated the way SCA_A2A_AUTH says."""
+    if settings.a2a_auth == "google":
+        return A2AAgentClient(
+            url, token=None, timeout_s=settings.a2a_timeout_s, auth=IdTokenAuth(url)
+        )
+    return A2AAgentClient(url, token=_token(settings), timeout_s=settings.a2a_timeout_s)
+
+
 def build_email_app(settings: Settings, llm: LLMClient, tracer: Tracer, public_url: str) -> FastAPI:
     service = make_email_service(settings, llm)
 
@@ -185,6 +201,7 @@ def build_email_app(settings: Settings, llm: LLMClient, tracer: Tracer, public_u
         public_url=public_url,
         handler=handle,
         token=_token(settings),
+        caller_check=_caller_check(settings, public_url),
     )
 
 
@@ -212,6 +229,7 @@ def build_risk_app(settings: Settings, llm: LLMClient, tracer: Tracer, public_ur
         public_url=public_url,
         handler=handle,
         token=_token(settings),
+        caller_check=_caller_check(settings, public_url),
     )
 
 
