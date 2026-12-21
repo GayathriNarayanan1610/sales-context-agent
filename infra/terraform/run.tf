@@ -14,9 +14,9 @@ locals {
   }
 
   supervisor_env = merge(local.common_env, local.agent_urls, {
-    SCA_UI_ORIGINS      = local.run_url["web"]
+    SCA_UI_ORIGINS       = local.run_url["web"]
     SCA_GOOGLE_CLIENT_ID = var.google_client_id
-    SCA_REVIEWER_EMAILS = join(",", var.reviewer_emails)
+    SCA_REVIEWER_EMAILS  = join(",", var.reviewer_emails)
   })
 
   # filtered `for` rather than `cond ? {...} : {}`: object types must match in a conditional
@@ -45,7 +45,7 @@ locals {
         SCA_PUBSUB_PUSH_CALLERS  = local.sa_email["pubsub-push"]
       })
       secrets = local.secret_env["supervisor"]
-      healthz     = true
+      healthz = true
       sql     = true
       gmail   = false
       # One event at a time, like the pull worker: the debounce rules rely on it
