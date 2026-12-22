@@ -120,6 +120,9 @@ You need `gcloud`, `terraform` (>= 1.9) and Docker. Commands are for bash; repla
 export PROJECT_ID=your-gcp-project REGION=europe-west1
 gcloud auth login && gcloud auth application-default login
 gcloud config set project $PROJECT_ID
+gcloud services enable cloudresourcemanager.googleapis.com serviceusage.googleapis.com \
+  iam.googleapis.com pubsub.googleapis.com storage.googleapis.com
+gcloud beta services identity create --service=pubsub.googleapis.com   # Pub/Sub's service agent
 
 # 1. State bucket (once)
 gcloud storage buckets create gs://$PROJECT_ID-tfstate --location=$REGION --uniform-bucket-level-access
@@ -129,9 +132,12 @@ gcloud storage buckets update gs://$PROJECT_ID-tfstate --versioning
 cp infra/terraform/terraform.tfvars.example infra/terraform/terraform.tfvars   # edit it
 make tf-init PROJECT_ID=$PROJECT_ID
 
-# 3. Registry first, then the first images (services need an image to start)
-terraform -chdir=infra/terraform apply -target=google_artifact_registry_repository.sca
+# 3. Registry and empty secrets first, then the first images and your LLM key
+#    (services need an image and every secret in populated_secrets to start)
+terraform -chdir=infra/terraform apply -target=google_artifact_registry_repository.sca \
+  -target=google_secret_manager_secret.s
 make deploy-bootstrap PROJECT_ID=$PROJECT_ID REGION=$REGION GOOGLE_CLIENT_ID=<oauth client id>
+printf %s "$ANTHROPIC_KEY" | gcloud secrets versions add sca-anthropic-api-key --data-file=-
 
 # 4. Everything else
 make tf-plan && make tf-apply
@@ -142,7 +148,6 @@ use (`terraform output secrets_to_populate`), list them in `populated_secrets` i
 `terraform.tfvars`, and apply again:
 
 ```bash
-printf %s "$ANTHROPIC_KEY" | gcloud secrets versions add sca-anthropic-api-key --data-file=-
 gcloud secrets versions add sca-gmail-token --data-file=.secrets/gmail-token.json
 gcloud secrets versions access latest --secret=sca-api-key    # the key for the CLI and MCP
 ```

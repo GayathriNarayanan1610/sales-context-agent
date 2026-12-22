@@ -9,11 +9,12 @@ reviewer_emails  = ["you@example.com"]
 app_env = {
   SCA_ENVIRONMENT   = "gcp"
   SCA_CRM_MODE      = "mock"   # salesforce once the sf-* secrets and SCA_SF_DOMAIN are set
-  SCA_LLM_MODE      = "replay" # live once an LLM key secret is populated
+  SCA_LLM_MODE      = "live"   # needs an LLM key secret; replay only has fixed-date recordings
   SCA_EMAIL_SOURCE  = "synthetic"
   SCA_SELLER_DOMAIN = "northwind.io"
   # SCA_SF_DOMAIN           = "yourname-dev-ed.develop.my.salesforce.com"
-  # SCA_ANTHROPIC_MODEL     = "claude-sonnet-5-5"
+  # SCA_ALT_MODEL           = "gemini/<model-id>" # with the alt-api-key secret
+  # SCA_ANTHROPIC_MODEL     = "claude-sonnet-5-5" # with the anthropic-api-key secret
   # SCA_LANGFUSE_PUBLIC_KEY = "pk-lf-..."
   # SCA_MEMORY_ENABLED      = "true"
 }
@@ -21,6 +22,7 @@ app_env = {
 # Secrets you have added a value for (see `terraform output secrets_to_populate`)
 populated_secrets = [
   # "anthropic-api-key",
+  # "alt-api-key",
   # "langfuse-secret-key",
 ]
 

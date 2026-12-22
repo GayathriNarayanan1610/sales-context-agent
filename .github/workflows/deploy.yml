@@ -50,4 +50,4 @@ jobs:
       - name: Smoke test
         env:
           API_URL: ${{ vars.SCA_API_URL }}
-        run: curl --fail --silent --show-error --retry 5 --retry-delay 5 "${API_URL}/healthz"
+        run: curl --fail --silent --show-error --retry 5 --retry-delay 5 "${API_URL}/health"

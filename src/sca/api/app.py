@@ -7,7 +7,8 @@
     POST /v1/runs/{run_id}/decisions       approve / reject / edit every pending proposal
     GET  /v1/runs/{run_id}/audit           append-only audit trail
     GET  /v1/me                            who the caller is (UI uses it after sign-in)
-    GET  /healthz                          liveness
+    GET  /health, /healthz                 liveness (Cloud Run reserves some public paths
+                                           ending in z, so check /health from outside)
 
 Auth: `X-API-Key` for services (CLI, MCP, CI), or a Google ID token for reviewers using the UI
 (see api/auth.py). A reviewer's decisions are always recorded under their verified email.
@@ -91,6 +92,7 @@ def create_app(
     Auth = Depends(auth)
     Who = Annotated[Principal, Depends(auth)]
 
+    @app.get("/health")
     @app.get("/healthz")
     async def healthz() -> dict[str, str]:
         return {"status": "ok"}
