@@ -102,6 +102,15 @@ class Settings(BaseSettings):
     reviewer_emails: str = ""  # comma-separated allowlist
     ui_origins: str = "http://localhost:5173"
 
+    # --- Phase 4: Cloud Run ---
+    # How services authenticate to each other: a shared bearer token (local, compose), or
+    # Google ID tokens from each service's own service account (Cloud Run).
+    a2a_auth: Literal["token", "google"] = "token"
+    a2a_allowed_callers: str = ""  # comma-separated service-account emails (agents accept)
+    # Pub/Sub push to the worker service: the OIDC audience and the pushing service account
+    pubsub_push_audience: str | None = None
+    pubsub_push_callers: str = ""
+
 
 @lru_cache
 def get_settings() -> Settings:

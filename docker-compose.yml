@@ -74,6 +74,7 @@ services:
     environment:
       <<: *app-env
       SCA_API_URL: http://api:8080
+      PORT: "8200" # the image defaults PORT to 8080 (Cloud Run); MCP listens on 8200 here
     ports: ["8200:8200"]
     depends_on: [api]
 

@@ -32,6 +32,7 @@ async def test_api_key_is_required(api: Any) -> None:
     assert (await api.get("/v1/runs")).status_code == 401
     assert (await api.get("/v1/runs", headers={"X-API-Key": "nope"})).status_code == 401
     assert (await api.get("/healthz")).status_code == 200
+    assert (await api.get("/health")).status_code == 200
 
 
 async def test_run_approve_audit_flow(api: Any) -> None:

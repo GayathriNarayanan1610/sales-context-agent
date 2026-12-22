@@ -81,8 +81,10 @@ def build_agent_app(
     public_url: str,
     handler: Handler,
     token: str | None,
+    caller_check: Callable[[str | None], bool] | None = None,
     version: str = "0.2.0",
 ) -> FastAPI:
+    """`caller_check` (Cloud Run ID tokens) takes precedence over the shared `token`."""
     card = AgentCard(
         name=name,
         description=description,
@@ -108,9 +110,12 @@ def build_agent_app(
 
     @app.middleware("http")
     async def require_token(request: Request, call_next: Any) -> Any:
-        if token and request.url.path == RPC_PATH:
+        if request.url.path == RPC_PATH:
             sent = request.headers.get("authorization", "")
-            if not hmac.compare_digest(sent, f"Bearer {token}"):
+            if caller_check is not None:
+                if not caller_check(sent):
+                    return JSONResponse({"error": "unauthorized"}, status_code=401)
+            elif token and not hmac.compare_digest(sent, f"Bearer {token}"):
                 return JSONResponse({"error": "unauthorized"}, status_code=401)
         return await call_next(request)
 
@@ -136,11 +141,16 @@ class A2AAgentClient:
         token: str | None,
         timeout_s: float,
         transport: httpx.AsyncBaseTransport | None = None,  # tests mount the app in-process
+        auth: httpx.Auth | None = None,  # Cloud Run: IdTokenAuth (wins over `token`)
     ) -> None:
         self._base_url = base_url.rstrip("/")
-        headers = {"Authorization": f"Bearer {token}"} if token else {}
+        headers = {"Authorization": f"Bearer {token}"} if token and auth is None else {}
         self._http = httpx.AsyncClient(
-            base_url=self._base_url, headers=headers, timeout=timeout_s, transport=transport
+            base_url=self._base_url,
+            headers=headers,
+            timeout=timeout_s,
+            transport=transport,
+            auth=auth,
         )
         self._client: Any = None
         self._lock = asyncio.Lock()
